@@ -333,7 +333,9 @@ scripts/setup.sh          # uses `python` on PATH; or PY=/path/to/python scripts
 `setup.sh` installs `requirements.txt`, then `pip install --no-deps -e vendor/bfcl` (BFCL's own
 pins don't build on 3.14), installs this package, copies `.env.example` to `.env`, builds the
 search index in `corpus/build/` (generated, not committed; it rebuilds to the same corpus version
-`cc5fa47fef859b97`), and runs the 13 offline tests. Then put your `OPENROUTER_API_KEY` in `.env`.
+`cc5fa47fef859b97`), and runs the 13 offline tests. 
+
+Then put your `OPENROUTER_API_KEY` in `.env`.
 `tree-sitter==0.21.3` builds from source on 3.14, so a C compiler is needed.
 
 **Live service:** OpenRouter (model calls only). The offline tests, `probe`, `check`, the
