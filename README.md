@@ -13,6 +13,9 @@ The Berkeley Function Calling Leaderboard (BFCL), from UC Berkeley's Gorilla pro
 
 For the single-turn categories, BFCL doesn't run the calls. Its AST checker parses the model's output and compares the function name, required parameters, value types and argument values against a list of accepted answers for each task. Categories include simple (one function, one call), multiple (choose among several functions), parallel (several calls in one answer), parallel_multiple, irrelevance (the correct answer is to make no call), and live_* versions built from user-contributed requests. BFCL V4 also has multi-turn and agentic categories, which are out of scope here.
 
+paper: https://openreview.net/forum?id=2GmDdhBdDk
+leaderboard: https://gorilla.cs.berkeley.edu/leaderboard.html
+
 ## This project: 
 This project uses BFCL V4, vendored unmodified at upstream commit `6ea5797`, and covers only the Python single-turn, AST-graded categories.
 
