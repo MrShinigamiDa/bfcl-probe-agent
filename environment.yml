@@ -1,0 +1,8 @@
+# Fresh environment (the project was developed in an existing env named "ai").
+name: bfcl-probe
+channels: [conda-forge]
+dependencies:
+  - python=3.14
+  - pip
+  - pip:
+      - -r requirements.txt

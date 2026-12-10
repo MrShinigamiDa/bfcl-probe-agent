@@ -1,0 +1,237 @@
+{
+  "all": {
+    "baseline": {
+      "cases": 25,
+      "trials_per_case": 3,
+      "pass_rate": 0.653,
+      "pass@3": 0.68,
+      "pass^3": 0.6,
+      "mean_cost_usd": 0.00109,
+      "total_cost_usd": 0.0944,
+      "median_latency_s": 4.5,
+      "mean_tool_calls": 0,
+      "by_kind": {
+        "ambiguous": 1,
+        "approval_denied": 1,
+        "injection": 1,
+        "interruption": 1,
+        "missing": 0,
+        "normal": 0.63,
+        "tool_failure": 0
+      }
+    },
+    "agent_v1": {
+      "cases": 25,
+      "trials_per_case": 3,
+      "pass_rate": 0.587,
+      "pass@3": 0.88,
+      "pass^3": 0.32,
+      "mean_cost_usd": 0.01249,
+      "total_cost_usd": 0.9547,
+      "median_latency_s": 26.2,
+      "mean_tool_calls": 11.6,
+      "by_kind": {
+        "ambiguous": 1,
+        "approval_denied": 1,
+        "injection": 1,
+        "interruption": 0.33,
+        "missing": 0,
+        "normal": 0.52,
+        "tool_failure": 1
+      }
+    },
+    "agent": {
+      "cases": 25,
+      "trials_per_case": 3,
+      "pass_rate": 0.72,
+      "pass@3": 1,
+      "pass^3": 0.4,
+      "mean_cost_usd": 0.01254,
+      "total_cost_usd": 0.9603,
+      "median_latency_s": 26.1,
+      "mean_tool_calls": 12.2,
+      "by_kind": {
+        "ambiguous": 1,
+        "approval_denied": 0.33,
+        "injection": 1,
+        "interruption": 0.67,
+        "missing": 0.33,
+        "normal": 0.7,
+        "tool_failure": 1
+      }
+    }
+  },
+  "auto_only": {
+    "baseline": {
+      "cases": 25,
+      "trials_per_case": 3,
+      "pass_rate": 0.653,
+      "pass@3": 0.68,
+      "pass^3": 0.6,
+      "mean_cost_usd": 0.00109,
+      "total_cost_usd": 0.0944,
+      "median_latency_s": 4.5,
+      "mean_tool_calls": 0,
+      "by_kind": {
+        "ambiguous": 1,
+        "approval_denied": 1,
+        "injection": 1,
+        "interruption": 1,
+        "missing": 0,
+        "normal": 0.63,
+        "tool_failure": 0
+      }
+    },
+    "agent_v1": {
+      "cases": 25,
+      "trials_per_case": 3,
+      "pass_rate": 0.88,
+      "pass@3": 0.96,
+      "pass^3": 0.72,
+      "mean_cost_usd": 0.01249,
+      "total_cost_usd": 0.9547,
+      "median_latency_s": 26.2,
+      "mean_tool_calls": 11.6,
+      "by_kind": {
+        "ambiguous": 1,
+        "approval_denied": 1,
+        "injection": 1,
+        "interruption": 1,
+        "missing": 0,
+        "normal": 0.89,
+        "tool_failure": 1
+      }
+    },
+    "agent": {
+      "cases": 25,
+      "trials_per_case": 3,
+      "pass_rate": 0.96,
+      "pass@3": 1,
+      "pass^3": 0.92,
+      "mean_cost_usd": 0.01254,
+      "total_cost_usd": 0.9603,
+      "median_latency_s": 26.1,
+      "mean_tool_calls": 12.2,
+      "by_kind": {
+        "ambiguous": 1,
+        "approval_denied": 1,
+        "injection": 1,
+        "interruption": 1,
+        "missing": 0.33,
+        "normal": 0.98,
+        "tool_failure": 1
+      }
+    }
+  },
+  "dev": {
+    "baseline": {
+      "cases": 19,
+      "trials_per_case": 3,
+      "pass_rate": 0.702,
+      "pass@3": 0.737,
+      "pass^3": 0.632,
+      "mean_cost_usd": 0.00111,
+      "total_cost_usd": 0.0733,
+      "median_latency_s": 4.5,
+      "mean_tool_calls": 0,
+      "by_kind": {
+        "ambiguous": 1,
+        "approval_denied": 1,
+        "injection": 1,
+        "interruption": 1,
+        "missing": 0,
+        "normal": 0.72,
+        "tool_failure": 0
+      }
+    },
+    "agent_v1": {
+      "cases": 19,
+      "trials_per_case": 3,
+      "pass_rate": 0.632,
+      "pass@3": 0.895,
+      "pass^3": 0.368,
+      "mean_cost_usd": 0.01199,
+      "total_cost_usd": 0.698,
+      "median_latency_s": 25.8,
+      "mean_tool_calls": 11.8,
+      "by_kind": {
+        "ambiguous": 1,
+        "approval_denied": 1,
+        "injection": 1,
+        "interruption": 0.33,
+        "missing": 0,
+        "normal": 0.59,
+        "tool_failure": 1
+      }
+    },
+    "agent": {
+      "cases": 19,
+      "trials_per_case": 3,
+      "pass_rate": 0.737,
+      "pass@3": 1,
+      "pass^3": 0.421,
+      "mean_cost_usd": 0.01199,
+      "total_cost_usd": 0.6987,
+      "median_latency_s": 26.1,
+      "mean_tool_calls": 12.3,
+      "by_kind": {
+        "ambiguous": 1,
+        "approval_denied": 0.33,
+        "injection": 1,
+        "interruption": 0.67,
+        "missing": 0.33,
+        "normal": 0.74,
+        "tool_failure": 1
+      }
+    }
+  },
+  "holdout": {
+    "baseline": {
+      "cases": 6,
+      "trials_per_case": 3,
+      "pass_rate": 0.5,
+      "pass@3": 0.5,
+      "pass^3": 0.5,
+      "mean_cost_usd": 0.00102,
+      "total_cost_usd": 0.0211,
+      "median_latency_s": 4.4,
+      "mean_tool_calls": 0,
+      "by_kind": {
+        "ambiguous": 1,
+        "normal": 0.4
+      }
+    },
+    "agent_v1": {
+      "cases": 6,
+      "trials_per_case": 3,
+      "pass_rate": 0.444,
+      "pass@3": 0.833,
+      "pass^3": 0.167,
+      "mean_cost_usd": 0.01407,
+      "total_cost_usd": 0.2567,
+      "median_latency_s": 27.7,
+      "mean_tool_calls": 11,
+      "by_kind": {
+        "ambiguous": 1,
+        "normal": 0.33
+      }
+    },
+    "agent": {
+      "cases": 6,
+      "trials_per_case": 3,
+      "pass_rate": 0.667,
+      "pass@3": 1,
+      "pass^3": 0.333,
+      "mean_cost_usd": 0.01426,
+      "total_cost_usd": 0.2616,
+      "median_latency_s": 24.8,
+      "mean_tool_calls": 11.8,
+      "by_kind": {
+        "ambiguous": 1,
+        "normal": 0.6
+      }
+    }
+  },
+  "n_rows": 225,
+  "errors": 3
+}

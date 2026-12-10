@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Thin wrapper: scripts/bfclp ask "question"   (same as python -m bfcl_probe.cli ...)
+cd "$(dirname "$0")/.."
+PY="${PY:-python}"
+PYTHONPATH=src exec "$PY" -W ignore -m bfcl_probe.cli "$@"

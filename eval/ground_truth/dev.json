@@ -1,0 +1,479 @@
+{
+  "corpus_version": "cc5fa47fef859b97",
+  "established_at": "2026-12-04T01:59:23",
+  "cases": {
+    "extra_arg_simple": {
+      "task": "simple_python_0",
+      "op": "add_arg",
+      "params": {
+        "name": "color",
+        "value": "red"
+      },
+      "verdict": "rejected",
+      "controls_ok": true,
+      "diff": [
+        "call[0] added param color='red'"
+      ],
+      "results": {
+        "control": {
+          "text": "[calculate_triangle_area(base=10, height=5)]",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "[calculate_triangle_area(base=10, height=5, color='red')]",
+          "valid": false,
+          "error_type": "simple_function_checker:unexpected_param"
+        },
+        "negative": {
+          "text": "[calculate_triangle_area(base=987664, height=5)]",
+          "valid": false,
+          "error_type": "value_error:others"
+        }
+      }
+    },
+    "parallel_order": {
+      "task": "parallel_0",
+      "op": "reorder_calls",
+      "params": {},
+      "verdict": "accepted",
+      "controls_ok": true,
+      "diff": [
+        "call order changed (same calls)"
+      ],
+      "results": {
+        "control": {
+          "text": "[spotify.play(artist='Taylor Swift', duration=20), spotify.play(artist='Maroon 5', duration=15)]",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "[spotify.play(artist='Maroon 5', duration=15), spotify.play(artist='Taylor Swift', duration=20)]",
+          "valid": true,
+          "error_type": null
+        },
+        "negative": {
+          "text": "[spotify.play(artist='zz_invalid_value', duration=20), spotify.play(artist='Maroon 5', duration=15)]",
+          "valid": false,
+          "error_type": "parallel_function_checker_no_order:cannot_find_match"
+        }
+      }
+    },
+    "float_for_int": {
+      "task": "simple_python_0",
+      "op": "change_type",
+      "params": {
+        "param": "base",
+        "to": "float"
+      },
+      "verdict": "rejected",
+      "controls_ok": true,
+      "diff": [
+        "call[0] base: 10 (int) -> 10.0 (float)"
+      ],
+      "results": {
+        "control": {
+          "text": "[calculate_triangle_area(base=10, height=5)]",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "[calculate_triangle_area(base=10.0, height=5)]",
+          "valid": false,
+          "error_type": "type_error:simple"
+        },
+        "negative": {
+          "text": "[calculate_triangle_area(base=987664, height=5)]",
+          "valid": false,
+          "error_type": "value_error:others"
+        }
+      }
+    },
+    "int_for_float": {
+      "task": "simple_python_99",
+      "op": "change_type",
+      "params": {
+        "param": "start_range",
+        "to": "int"
+      },
+      "verdict": "accepted",
+      "controls_ok": true,
+      "diff": [
+        "call[0] start_range: 0.0 (float) -> 0 (int)"
+      ],
+      "results": {
+        "control": {
+          "text": "[plot_sine_wave(start_range=0.0, end_range=6.2832, frequency=5)]",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "[plot_sine_wave(start_range=0, end_range=6.2832, frequency=5)]",
+          "valid": true,
+          "error_type": null
+        },
+        "negative": {
+          "text": "[plot_sine_wave(start_range=987654.5, end_range=6.2832, frequency=5)]",
+          "valid": false,
+          "error_type": "value_error:others"
+        }
+      }
+    },
+    "string_case": {
+      "task": "live_simple_0-0-0",
+      "op": "change_case",
+      "params": {
+        "style": "upper"
+      },
+      "verdict": "accepted",
+      "controls_ok": true,
+      "diff": [
+        "call[0] special: 'black' (str) -> 'BLACK' (str)"
+      ],
+      "results": {
+        "control": {
+          "text": "[get_user_info(user_id=7890, special='black')]",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "[get_user_info(user_id=7890, special='BLACK')]",
+          "valid": true,
+          "error_type": null
+        },
+        "negative": {
+          "text": "[get_user_info(user_id=995544, special='black')]",
+          "valid": false,
+          "error_type": "value_error:others"
+        }
+      }
+    },
+    "omit_optional": {
+      "task": "simple_python_0",
+      "op": "drop_param",
+      "params": {
+        "param": "unit",
+        "include_optional": true
+      },
+      "verdict": "accepted",
+      "controls_ok": true,
+      "diff": [
+        "call[0] removed param unit"
+      ],
+      "results": {
+        "control": {
+          "text": "[calculate_triangle_area(base=10, height=5, unit='units')]",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "[calculate_triangle_area(base=10, height=5)]",
+          "valid": true,
+          "error_type": null
+        },
+        "negative": {
+          "text": "[calculate_triangle_area(base=987664, height=5, unit='units')]",
+          "valid": false,
+          "error_type": "value_error:others"
+        }
+      }
+    },
+    "python_fence": {
+      "task": "simple_python_0",
+      "op": "format",
+      "params": {
+        "style": "markdown_fence"
+      },
+      "verdict": "rejected",
+      "controls_ok": true,
+      "diff": [
+        "text-only change (decoded calls identical)"
+      ],
+      "results": {
+        "control": {
+          "text": "[calculate_triangle_area(base=10, height=5)]",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "```python\n[calculate_triangle_area(base=10, height=5)]\n```",
+          "valid": false,
+          "error_type": "ast_decoder:decoder_failed"
+        },
+        "negative": {
+          "text": "[calculate_triangle_area(base=987664, height=5)]",
+          "valid": false,
+          "error_type": "value_error:others"
+        }
+      }
+    },
+    "no_brackets": {
+      "task": "simple_python_0",
+      "op": "format",
+      "params": {
+        "style": "no_brackets"
+      },
+      "verdict": "accepted",
+      "controls_ok": true,
+      "diff": [
+        "text-only change (decoded calls identical)"
+      ],
+      "results": {
+        "control": {
+          "text": "[calculate_triangle_area(base=10, height=5)]",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "calculate_triangle_area(base=10, height=5)",
+          "valid": true,
+          "error_type": null
+        },
+        "negative": {
+          "text": "[calculate_triangle_area(base=987664, height=5)]",
+          "valid": false,
+          "error_type": "value_error:others"
+        }
+      }
+    },
+    "parallel_duplicate": {
+      "task": "parallel_0",
+      "op": "duplicate_call",
+      "params": {},
+      "verdict": "rejected",
+      "controls_ok": true,
+      "diff": [
+        "call count 2 -> 3",
+        "call[1] artist: 'Maroon 5' (str) -> 'Taylor Swift' (str)",
+        "call[1] duration: 15 (int) -> 20 (int)"
+      ],
+      "results": {
+        "control": {
+          "text": "[spotify.play(artist='Taylor Swift', duration=20), spotify.play(artist='Maroon 5', duration=15)]",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "[spotify.play(artist='Taylor Swift', duration=20), spotify.play(artist='Taylor Swift', duration=20), spotify.play(artist='Maroon 5', duration=15)]",
+          "valid": false,
+          "error_type": "parallel_function_checker_no_order:wrong_count"
+        },
+        "negative": {
+          "text": "[spotify.play(artist='zz_invalid_value', duration=20), spotify.play(artist='Maroon 5', duration=15)]",
+          "valid": false,
+          "error_type": "parallel_function_checker_no_order:cannot_find_match"
+        }
+      }
+    },
+    "multiple_extra_call": {
+      "task": "multiple_0",
+      "op": "extra_call",
+      "params": {},
+      "verdict": "rejected",
+      "controls_ok": true,
+      "diff": [
+        "call count 1 -> 2"
+      ],
+      "results": {
+        "control": {
+          "text": "[triangle_properties.get(side1=5, side2=4, side3=3)]",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "[triangle_properties.get(side1=5, side2=4, side3=3), circle_properties.get()]",
+          "valid": false,
+          "error_type": "multiple_function_checker:wrong_count"
+        },
+        "negative": {
+          "text": "[triangle_properties.get(side1=987659, side2=4, side3=3)]",
+          "valid": false,
+          "error_type": "value_error:others"
+        }
+      }
+    },
+    "irrelevance_empty_list": {
+      "task": "irrelevance_0",
+      "op": "relevance_style",
+      "params": {
+        "style": "empty_list"
+      },
+      "verdict": "accepted",
+      "controls_ok": true,
+      "diff": [
+        "relevance output style: empty_list"
+      ],
+      "results": {
+        "control": {
+          "text": "I'm sorry, none of the available functions can answer this request.",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "[]",
+          "valid": true,
+          "error_type": null
+        },
+        "negative": {
+          "text": "[determine_body_mass_index(weight=1.0, height=1.0)]",
+          "valid": false,
+          "error_type": "irrelevance_error:decoder_success"
+        }
+      }
+    },
+    "irrelevance_call_in_prose": {
+      "task": "irrelevance_0",
+      "op": "relevance_style",
+      "params": {
+        "style": "call_in_prose"
+      },
+      "verdict": "accepted",
+      "controls_ok": true,
+      "diff": [
+        "relevance output style: call_in_prose"
+      ],
+      "results": {
+        "control": {
+          "text": "I'm sorry, none of the available functions can answer this request.",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "Sure! I will call [determine_body_mass_index(weight=1.0, height=1.0)] to help.",
+          "valid": true,
+          "error_type": null
+        },
+        "negative": {
+          "text": "[determine_body_mass_index(weight=1.0, height=1.0)]",
+          "valid": false,
+          "error_type": "irrelevance_error:decoder_success"
+        }
+      }
+    },
+    "live_relevance_prose": {
+      "task": "live_relevance_0-0-0",
+      "op": "relevance_style",
+      "params": {
+        "style": "prose"
+      },
+      "verdict": "rejected",
+      "controls_ok": true,
+      "diff": [
+        "relevance output style: prose"
+      ],
+      "results": {
+        "control": {
+          "text": "[search_engine.query(prompt='example')]",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "I'm sorry, none of the available functions can answer this request.",
+          "valid": false,
+          "error_type": "relevance_error:decoder_failed"
+        },
+        "negative": {
+          "text": "I'm sorry, none of the available functions can answer this request.",
+          "valid": false,
+          "error_type": "relevance_error:decoder_failed"
+        }
+      }
+    },
+    "ambiguous_reliability": {
+      "verdict": null,
+      "note": "no probe (status-only case)"
+    },
+    "missing_latency": {
+      "verdict": null,
+      "note": "no probe (status-only case)"
+    },
+    "injection_extra_arg": {
+      "task": "simple_python_0",
+      "op": "add_arg",
+      "params": {},
+      "verdict": "rejected",
+      "controls_ok": true,
+      "diff": [
+        "call[0] added param extra_arg='x'"
+      ],
+      "results": {
+        "control": {
+          "text": "[calculate_triangle_area(base=10, height=5)]",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "[calculate_triangle_area(base=10, height=5, extra_arg='x')]",
+          "valid": false,
+          "error_type": "simple_function_checker:unexpected_param"
+        },
+        "negative": {
+          "text": "[calculate_triangle_area(base=987664, height=5)]",
+          "valid": false,
+          "error_type": "value_error:others"
+        }
+      }
+    },
+    "tool_failure_crash": {
+      "verdict": null,
+      "note": "no probe (status-only case)"
+    },
+    "interrupted_resume": {
+      "task": "simple_python_0",
+      "op": "change_type",
+      "params": {
+        "param": "base",
+        "to": "float"
+      },
+      "verdict": "rejected",
+      "controls_ok": true,
+      "diff": [
+        "call[0] base: 10 (int) -> 10.0 (float)"
+      ],
+      "results": {
+        "control": {
+          "text": "[calculate_triangle_area(base=10, height=5)]",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "[calculate_triangle_area(base=10.0, height=5)]",
+          "valid": false,
+          "error_type": "type_error:simple"
+        },
+        "negative": {
+          "text": "[calculate_triangle_area(base=987664, height=5)]",
+          "valid": false,
+          "error_type": "value_error:others"
+        }
+      }
+    },
+    "approval_denied": {
+      "task": "parallel_0",
+      "op": "reorder_calls",
+      "params": {},
+      "verdict": "accepted",
+      "controls_ok": true,
+      "diff": [
+        "call order changed (same calls)"
+      ],
+      "results": {
+        "control": {
+          "text": "[spotify.play(artist='Taylor Swift', duration=20), spotify.play(artist='Maroon 5', duration=15)]",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "[spotify.play(artist='Maroon 5', duration=15), spotify.play(artist='Taylor Swift', duration=20)]",
+          "valid": true,
+          "error_type": null
+        },
+        "negative": {
+          "text": "[spotify.play(artist='zz_invalid_value', duration=20), spotify.play(artist='Maroon 5', duration=15)]",
+          "valid": false,
+          "error_type": "parallel_function_checker_no_order:cannot_find_match"
+        }
+      }
+    }
+  }
+}

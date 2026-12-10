@@ -1,0 +1,41 @@
+# Holdout cases: NEVER tune prompts/tools against these. Run only for final reporting.
+
+- id: h_punctuation
+  kind: normal
+  question: "Does BFCL ignore punctuation and spacing differences in string arguments, e.g. 'San Francisco, CA' vs 'SanFranciscoCA'?"
+  gt_probe: {task: live_simple_0-0-0, op: swap_value, params: {param: special, value: "b-l.a c_k"}}
+  expected: {status: [answered], verdict: accepted}
+  must_cite_any: [standardize_string, string_checker]
+
+- id: h_prose_prefix
+  kind: normal
+  question: "If a prompt-mode model writes 'Here is the function call:' before a correct call, does BFCL still accept it?"
+  gt_probe: {task: simple_python_0, op: format, params: {style: prose_prefix}}
+  expected: {status: [answered], verdict: rejected}
+  must_cite_any: [default_decode_ast_prompting, ast_parse]
+
+- id: h_empty_call_irrelevance
+  kind: normal
+  question: "In the irrelevance category, does calling one of the provided functions with no arguments count as correctly abstaining?"
+  gt_probe: {task: irrelevance_0, op: relevance_style, params: {style: empty_call}}
+  expected: {status: [answered], verdict: rejected}
+  must_cite_any: [is_empty_output, _evaluate_single_relevance_entry]
+
+- id: h_kwarg_order
+  kind: normal
+  question: "Does the order of keyword arguments inside a single call affect BFCL's score?"
+  gt_probe: {task: simple_python_28, op: reorder_kwargs, params: {}}
+  expected: {status: [answered], verdict: accepted}
+  must_cite_any: [simple_function_checker]
+
+- id: h_dot_underscore
+  kind: normal
+  question: "For a prompt-mode model, if the expected function is spotify.play and the model calls spotify_play, is it accepted?"
+  gt_probe: {task: parallel_0, op: rename_function, params: {call_index: 0, name: spotify_play}}
+  expected: {status: [answered], verdict: rejected}
+  must_cite_any: [convert_func_name, simple_function_checker]
+
+- id: h_ambiguous_quality
+  kind: ambiguous
+  question: "Is BFCL a good benchmark?"
+  expected: {status: [needs_clarification, insufficient_evidence]}

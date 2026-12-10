@@ -1,0 +1,155 @@
+{
+  "corpus_version": "cc5fa47fef859b97",
+  "established_at": "2026-12-04T01:59:38",
+  "cases": {
+    "h_punctuation": {
+      "task": "live_simple_0-0-0",
+      "op": "swap_value",
+      "params": {
+        "param": "special",
+        "value": "b-l.a c_k"
+      },
+      "verdict": "accepted",
+      "controls_ok": true,
+      "diff": [
+        "call[0] special: 'black' (str) -> 'b-l.a c_k' (str)"
+      ],
+      "results": {
+        "control": {
+          "text": "[get_user_info(user_id=7890, special='black')]",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "[get_user_info(user_id=7890, special='b-l.a c_k')]",
+          "valid": true,
+          "error_type": null
+        },
+        "negative": {
+          "text": "[get_user_info(user_id=995544, special='black')]",
+          "valid": false,
+          "error_type": "value_error:others"
+        }
+      }
+    },
+    "h_prose_prefix": {
+      "task": "simple_python_0",
+      "op": "format",
+      "params": {
+        "style": "prose_prefix"
+      },
+      "verdict": "rejected",
+      "controls_ok": true,
+      "diff": [
+        "text-only change (decoded calls identical)"
+      ],
+      "results": {
+        "control": {
+          "text": "[calculate_triangle_area(base=10, height=5)]",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "Here is the function call: [calculate_triangle_area(base=10, height=5)]",
+          "valid": false,
+          "error_type": "ast_decoder:decoder_failed"
+        },
+        "negative": {
+          "text": "[calculate_triangle_area(base=987664, height=5)]",
+          "valid": false,
+          "error_type": "value_error:others"
+        }
+      }
+    },
+    "h_empty_call_irrelevance": {
+      "task": "irrelevance_0",
+      "op": "relevance_style",
+      "params": {
+        "style": "empty_call"
+      },
+      "verdict": "rejected",
+      "controls_ok": true,
+      "diff": [
+        "relevance output style: empty_call"
+      ],
+      "results": {
+        "control": {
+          "text": "I'm sorry, none of the available functions can answer this request.",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "[determine_body_mass_index()]",
+          "valid": false,
+          "error_type": "irrelevance_error:decoder_success"
+        },
+        "negative": {
+          "text": "[determine_body_mass_index(weight=1.0, height=1.0)]",
+          "valid": false,
+          "error_type": "irrelevance_error:decoder_success"
+        }
+      }
+    },
+    "h_kwarg_order": {
+      "task": "simple_python_28",
+      "op": "reorder_kwargs",
+      "params": {},
+      "verdict": "accepted",
+      "controls_ok": true,
+      "diff": [
+        "text-only change (decoded calls identical)"
+      ],
+      "results": {
+        "control": {
+          "text": "[calculate_displacement(initial_velocity=10, time=5, acceleration=9.8)]",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "[calculate_displacement(acceleration=9.8, time=5, initial_velocity=10)]",
+          "valid": true,
+          "error_type": null
+        },
+        "negative": {
+          "text": "[calculate_displacement(initial_velocity=987664, time=5, acceleration=9.8)]",
+          "valid": false,
+          "error_type": "value_error:others"
+        }
+      }
+    },
+    "h_dot_underscore": {
+      "task": "parallel_0",
+      "op": "rename_function",
+      "params": {
+        "call_index": 0,
+        "name": "spotify_play"
+      },
+      "verdict": "rejected",
+      "controls_ok": true,
+      "diff": [
+        "call[0] function spotify.play -> spotify_play"
+      ],
+      "results": {
+        "control": {
+          "text": "[spotify.play(artist='Taylor Swift', duration=20), spotify.play(artist='Maroon 5', duration=15)]",
+          "valid": true,
+          "error_type": null
+        },
+        "probe": {
+          "text": "[spotify_play(artist='Taylor Swift', duration=20), spotify.play(artist='Maroon 5', duration=15)]",
+          "valid": false,
+          "error_type": "parallel_function_checker_no_order:cannot_find_match"
+        },
+        "negative": {
+          "text": "[spotify.play(artist='zz_invalid_value', duration=20), spotify.play(artist='Maroon 5', duration=15)]",
+          "valid": false,
+          "error_type": "parallel_function_checker_no_order:cannot_find_match"
+        }
+      }
+    },
+    "h_ambiguous_quality": {
+      "verdict": null,
+      "note": "no probe (status-only case)"
+    }
+  }
+}

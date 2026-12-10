@@ -1,0 +1,20 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "judge_model": "anthropic/claude-haiku-5.5",
+  "temperature": 0.0,
+  "provider_order": [],
+  "split": "all",
+  "trials": 3,
+  "systems": [
+    "baseline",
+    "agent_v1",
+    "agent"
+  ],
+  "cases": [
+    "float_for_int",
+    "no_brackets",
+    "live_relevance_prose",
+    "interrupted_resume",
+    "h_kwarg_order"
+  ]
+}
