@@ -1,9 +1,5 @@
 # Manual check of LLM-judge decisions
 
-Course rule: check at least 5 judge decisions by hand and report disagreements. For each, read the answer
-and the judge's reason, then fill in **Your decision** (agree / disagree). The *Preliminary note* is Claude's
-reading, for you to confirm or overrule.
-
 Source: `eval/results/final-20261204-0319`
 
 ## agent / approval_denied / trial 2 — judge_pass=False

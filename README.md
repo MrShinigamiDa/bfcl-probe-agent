@@ -1,9 +1,30 @@
 # bfcl-probe: What Does a Benchmark Actually Test?
 
-A research agent that answers precise questions about the **Berkeley Function Calling
-Leaderboard (BFCL)** grader, such as *"In `parallel`, is a correct set of calls in a
-different order still marked correct?"*. It answers by reading BFCL's docs and code and then
-**running BFCL's own, unmodified checker** on a probe set built from a real task:
+YouTube: https://www.youtube.com/watch?v=Cxu5RSwuZho
+
+A benchmark score is only meaningful if the grader rewards what we think it rewards. This project is a research agent that answers precise questions about what a benchmark's grader actually rewards. It runs the grader, not just reads it.
+
+For example, for a travel-booking benchmark one might ask: *"Does a run that books a flight twice and then cancels the duplicate still get full credit?"* Reading the grader code gives a guess; running it gives evidence.
+
+This project applies the idea to the Berkeley Function Calling Leaderboard (BFCL). 
+
+#### About BFCL:
+The Berkeley Function Calling Leaderboard (BFCL), from UC Berkeley's Gorilla project, measures how well language models call functions (tools). Each test gives the model a user request and a set of function definitions (name, description, parameter types). The model must answer with the right function call(s), or with no call if none of the functions fit.
+
+For the single-turn categories, BFCL doesn't run the calls. Its AST checker parses the model's output and compares the function name, required parameters, value types and argument values against a list of accepted answers for each task. Categories include simple (one function, one call), multiple (choose among several functions), parallel (several calls in one answer), parallel_multiple, irrelevance (the correct answer is to make no call), and live_* versions built from user-contributed requests. BFCL V4 also has multi-turn and agentic categories, which are out of scope here.
+
+## This project: 
+This project uses BFCL V4, vendored unmodified at upstream commit `6ea5797`, and covers only the Python single-turn, AST-graded categories.
+
+Given a question such as "In the parallel category, is a correct set of function/tool calls in a different order still marked correct?", the agent:
+
+- finds the relevant documentation and grader code and predicts the answer from it - this will be the **baseline**;
+- picks a real BFCL task where the question can be tested;
+- builds three outputs for that task: a *correct one*, built from the answer key, *one that differs in exactly the way being asked about*, and a clearly *wrong one*;
+- grades all three with BFCL's own, unmodified checker;
+- reports a verdict with the task IDs, code citations, the observed results, and what was not tested.
+
+
 
 | Output | Role | Expected |
 |---|---|---|
@@ -12,7 +33,9 @@ different order still marked correct?"*. It answers by reading BFCL's docs and c
 | control with a clearly wrong value | negative control | rejected |
 
 **User:** a researcher or benchmark maintainer who needs to know whether a BFCL score really
-reflects a specific behavior. **Output:** a short brief with the verdict, the task IDs, code
+reflects a specific behavior. 
+
+**Output:** a short brief with the verdict, the task IDs, code
 citations (file:symbol:lines at the pinned copy), a table of observed checker results, a scope
 statement, and a command to reproduce it.
 
@@ -24,9 +47,9 @@ Scope: Python, single-turn, AST-graded categories (`simple_python`, `multiple`, 
 Everything runs from Python scripts or bash wrappers in a mamba env. Nothing is built into a binary.
 
 ```bash
-git clone <repo-url> && cd <repo>
-mamba env create -f environment.yml && mamba activate bfcl-probe   # Python 3.14 (3.11+ should work)
-scripts/setup.sh                       # uses `python` on PATH; or PY=/path/to/python scripts/setup.sh
+git clone git@github.com:MrShinigamiDa/bfcl-probe-agent.git && cd bfcl-probe-agent
+mamba env create -f environment.yml && mamba activate bfcl-probe 
+scripts/setup.sh          # uses `python` on PATH; or PY=/path/to/python scripts/setup.sh
 ```
 
 `setup.sh` installs `requirements.txt`, then `pip install --no-deps -e vendor/bfcl` (BFCL's own
@@ -188,6 +211,3 @@ agreement with BFCL's official `evaluate`), `agent/graph.py`, `agent/guards.py`,
 to cover approval, denial, pausing then resuming, crash-resume without filing twice, guard blocks,
 fabricated citations and limits. The evaluation results are in `eval/results/`.
 
-## Video and slides
-- YouTube (Unlisted): https://www.youtube.com/watch?v=Cxu5RSwuZho
-- Slides: `docs/slides/bfcl-probe.odp` (narration in the speaker notes) and `docs/slides/bfcl-probe.pdf`.
