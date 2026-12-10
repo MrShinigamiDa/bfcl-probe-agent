@@ -1,5 +1,7 @@
 # EE 599: Agentic Application Project
 
+Github project: https://github.com/MrShinigamiDa/bfcl-probe-agent/tree/main
+
 YOUTUBE Presentation: https://youtu.be/Cxu5RSwuZho
 
 **Fall 2026 · Individual project; no teams**
