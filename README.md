@@ -2,7 +2,7 @@
 
 YouTube: https://www.youtube.com/watch?v=Cxu5RSwuZho
 
-**Final report:** [`final_report.pdf`](final_report.pdf) (4 pages). This *README (recommended instead)* is its extended companion:
+**Final report:** [`final_report.pdf`](final_report.pdf) (4 pages). This **README (recommended instead)** is its extended companion:
 it covers the same material with more detail and explanation (full results, failure analysis, example
 traces), plus setup, run and evaluation instructions.
 
