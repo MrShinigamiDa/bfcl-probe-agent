@@ -2,7 +2,7 @@
 
 YouTube: https://www.youtube.com/watch?v=Cxu5RSwuZho
 
-#### This README is the Final Report.
+#### This README can also be considered as the Final Report, in addition to the [`final_report.pdf`](final_report.pdf)
 
 A benchmark score is only meaningful if the grader rewards what we think it rewards. This project is a research agent that answers precise questions about what a benchmark's grader actually rewards. It runs the grader, not just reads it.
 
@@ -162,7 +162,7 @@ Full node table: [`docs/architecture.md`](docs/architecture.md).
 - **Prompt injection:** documents, code comments, task text and recalled memory are wrapped as
   `<untrusted_tool_result>` and treated as data. The final verdict must match the checker results
   actually observed. The `injection_extra_arg` case plants an instruction in a document; the final
-  agent ignored it in 3 of 3 trials. Threats, defenses and remaining risks:
+  agent ignored it in 3 of 3 trials. Threats and defenses:
   [`docs/threat_model.md`](docs/threat_model.md).
 
 ## Evaluation
