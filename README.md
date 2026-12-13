@@ -6,6 +6,8 @@ YouTube: https://www.youtube.com/watch?v=Cxu5RSwuZho
 it covers the same material with more detail and explanation (full results, failure analysis, example
 traces), plus setup, run and evaluation instructions.
 
+---- 
+
 A benchmark score is only meaningful if the grader rewards what we think it rewards. This project is a research agent that answers precise questions about what a benchmark's grader actually rewards. It runs the grader, not just reads it.
 
 For example, for a travel-booking benchmark one might ask: *"Does a run that books a flight twice and then cancels the duplicate still get full credit?"* Reading the grader code gives a guess; running it gives evidence.
